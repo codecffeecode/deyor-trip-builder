@@ -2,7 +2,7 @@
 
 A guided 5-step trip builder that turns travel preferences into a day-by-day itinerary with a cost estimate and a designed, downloadable PDF.
 
-**Live demo:** _add your deployment URL here_
+**Live demo:** https://deyor-trip-builder-ashish9836s-projects.vercel.app
 
 ## Running locally
 
@@ -47,6 +47,7 @@ No environment variables or database needed — data is in-memory sample data.
 
   In any timezone east of UTC, converting local midnight to UTC rolls the clock back into the previous day — so a trip departing 30 Dec produced an itinerary starting 29 Dec. It was caught by a test that deliberately crosses a year boundary (`assigns consecutive calendar dates starting from the departure date`), which failed with `expected '2026-12-29' to be '2026-12-30'`. The fix does all arithmetic in UTC (`T00:00:00Z`, `setUTCDate`), which the same test now locks in.
 - A second, smaller catch: the first rest-day distribution used index-based `splice` insertion, which could place two rest days back-to-back on long trips (4 rest days among 4 activities). Reasoning through the worked example exposed it before it shipped; it was replaced with a proportional (Bresenham-style) merge, and a test now asserts no two consecutive rest days.
+- A third, found via automated review (Cursor Bugbot): the server-side past-date check compared against the *server's* local midnight, so a traveler west of UTC could pass the client check with "today" and still get a 400 from the API (which runs in UTC on Vercel). Fixed with a one-day grace window on the server while the client keeps the strict local-calendar check.
 
 ## Tests
 
