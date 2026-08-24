@@ -101,6 +101,7 @@ export function Step5Review({
           <div>
             <input
               type="text"
+              name="name"
               placeholder="Your name"
               value={draft.name}
               onChange={(event) => update({ name: event.target.value })}
@@ -112,6 +113,7 @@ export function Step5Review({
           <div>
             <input
               type="tel"
+              name="phone"
               placeholder="Phone number"
               value={draft.phone}
               onChange={(event) => update({ phone: event.target.value })}

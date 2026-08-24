@@ -59,6 +59,7 @@ export function Step4Duration({
         <div className="rounded-2xl border border-ink/10 bg-white p-5">
           <input
             type="date"
+            name="departureDate"
             value={draft.departureDate}
             min={todayISO()}
             disabled={draft.flexibleDates}
@@ -69,6 +70,7 @@ export function Step4Duration({
           <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm text-ink/70">
             <input
               type="checkbox"
+              name="flexibleDates"
               checked={draft.flexibleDates}
               onChange={(event) => update({ flexibleDates: event.target.checked })}
               className="h-4 w-4 accent-pine"
